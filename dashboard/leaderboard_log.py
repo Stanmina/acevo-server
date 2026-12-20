@@ -163,11 +163,7 @@ class GameLog:
         if entry is None:
             return None
         _, lap_ms = entry
-        matches = [
-            cid
-            for cid, (nick, _) in self.drivers.items()
-            if nick.strip() == name and cid not in self.conflicts
-        ]
+        matches = [cid for cid, (nick, _) in self.drivers.items() if nick.strip() == name and cid not in self.conflicts]
         if len(matches) != 1:
             return None
         owner = matches[0]
